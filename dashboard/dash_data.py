@@ -379,13 +379,6 @@ class Repo:
         counts = {int(r.http_ok): int(r.n) for r in df.itertuples()}
         return {"ok": counts.get(1, 0), "fail": counts.get(0, 0)}
 
-    # --- OPC UA ---
-    def opcua(self, since: datetime, until: datetime = None) -> pd.DataFrame:
-        params = {"since": since}
-        cond = self._until("ts", until, params)
-        return self.read("SELECT ts, node_id, display_name, value_num, value_text "
-                         f"FROM opcua_value WHERE ts >= :since{cond} ORDER BY ts", params)
-
     def data_counts(self, since: datetime, until: datetime = None) -> dict:
         """Сколько записей в интервале: опросов стендов с ответом и сообщений MQTT."""
         params = {"since": since}

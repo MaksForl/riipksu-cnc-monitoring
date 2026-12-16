@@ -16,15 +16,14 @@ CREATE TABLE IF NOT EXISTS machine (
   id             SMALLINT UNSIGNED PRIMARY KEY,
   code           VARCHAR(20)  NOT NULL UNIQUE,
   name           VARCHAR(100) NOT NULL,
-  source_type    ENUM('json','mqtt','opcua') NOT NULL,
+  source_type    ENUM('json','mqtt') NOT NULL,
   source_address VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
 INSERT IGNORE INTO machine (id, code, name, source_type, source_address) VALUES
   (3,   'id3',        'Стенд набора тестовых программ (id3)', 'json',  'https://cnc.kovalev.team/get/3'),
   (5,   'id5',        'Стенд гравировального станка (id5)',   'json',  'https://cnc.kovalev.team/get/5'),
-  (100, 'demo_lathe', 'Демо ЧПУ токарного станка',            'mqtt',  '91.240.87.171:1883'),
-  (200, 'opcua',      'Сервер OPC UA',                        'opcua', 'задаётся в .env');
+  (100, 'demo_lathe', 'Демо ЧПУ токарного станка',            'mqtt',  '91.240.87.171:1883');
 
 -- ---------------------------------------------------------------------
 -- 2. topic_map — справочник MQTT-топиков: к какому оборудованию
@@ -88,22 +87,7 @@ CREATE TABLE IF NOT EXISTS raw_json (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
--- 5. opcua_value — значения узлов OPC UA (заполняется, если подключим)
--- ---------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS opcua_value (
-  id           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ts           DATETIME(3)       NOT NULL,
-  machine_id   SMALLINT UNSIGNED NOT NULL,
-  node_id      VARCHAR(255)      NOT NULL,
-  display_name VARCHAR(150)      NULL,
-  value_num    DOUBLE            NULL,
-  value_text   VARCHAR(500)      NULL,
-  CONSTRAINT fk_opc_machine FOREIGN KEY (machine_id) REFERENCES machine(id),
-  INDEX ix_opc_node_ts (node_id, ts)
-) ENGINE=InnoDB;
-
--- ---------------------------------------------------------------------
--- 6. event — журнал событий: ошибки, офлайн/онлайн, нет связи,
+-- 5. event — журнал событий: ошибки, офлайн/онлайн, нет связи,
 --    отметка об отправке уведомления
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS event (
