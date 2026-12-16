@@ -1,0 +1,10 @@
+paho-mqtt>=2.0
+requests>=2.31
+PyMySQL>=1.1
+cryptography>=41
+pandas>=2.0
+SQLAlchemy>=2.0
+matplotlib>=3.7
+plotly>=5.18
+streamlit>=1.46
+openpyxl>=3.1

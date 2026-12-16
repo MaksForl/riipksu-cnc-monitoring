@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#5F6B7A"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="630" fill="#FFFFFF"/>
+
+  <!-- Источники данных -->
+  <text x="20" y="22" font-size="13" font-weight="bold" fill="#0F6E56">Источники данных</text>
+  <rect x="20" y="34" width="170" height="58" rx="8" fill="#E1F5EE" stroke="#1D9E75"/>
+  <text x="105" y="58" font-size="13" font-weight="bold" fill="#085041" text-anchor="middle">MQTT-брокер курса</text>
+  <text x="105" y="77" font-size="11" fill="#0F6E56" text-anchor="middle">91.240.87.171:1883</text>
+  <rect x="200" y="34" width="170" height="58" rx="8" fill="#E1F5EE" stroke="#1D9E75"/>
+  <text x="285" y="58" font-size="13" font-weight="bold" fill="#085041" text-anchor="middle">Стенды ЧПУ id3, id5</text>
+  <text x="285" y="77" font-size="11" fill="#0F6E56" text-anchor="middle">HTTPS, ответ в JSON</text>
+
+  <!-- Сборщик -->
+  <rect x="10" y="128" width="900" height="112" rx="12" fill="none" stroke="#7F77DD" stroke-dasharray="6 4"/>
+  <text x="898" y="148" font-size="13" font-weight="bold" fill="#3C3489" text-anchor="end">Сборщик данных (Python, collector/)</text>
+  <rect x="20" y="160" width="170" height="58" rx="8" fill="#EEEDFE" stroke="#7F77DD"/>
+  <text x="105" y="184" font-size="13" font-weight="bold" fill="#26215C" text-anchor="middle">MQTT-подписчик</text>
+  <text x="105" y="203" font-size="11" fill="#534AB7" text-anchor="middle">12 топиков, paho-mqtt</text>
+  <rect x="200" y="160" width="170" height="58" rx="8" fill="#EEEDFE" stroke="#7F77DD"/>
+  <text x="285" y="184" font-size="13" font-weight="bold" fill="#26215C" text-anchor="middle">Опрос JSON</text>
+  <text x="285" y="203" font-size="11" fill="#534AB7" text-anchor="middle">каждые 5 с, requests</text>
+  <rect x="380" y="160" width="170" height="58" rx="8" fill="#EEEDFE" stroke="#7F77DD"/>
+  <text x="465" y="184" font-size="13" font-weight="bold" fill="#26215C" text-anchor="middle">Разбор JSON</text>
+  <text x="465" y="203" font-size="11" fill="#534AB7" text-anchor="middle">cnc_parser.py</text>
+  <rect x="560" y="160" width="170" height="58" rx="8" fill="#EEEDFE" stroke="#7F77DD"/>
+  <text x="645" y="184" font-size="13" font-weight="bold" fill="#26215C" text-anchor="middle">Детектор событий</text>
+  <text x="645" y="203" font-size="11" fill="#534AB7" text-anchor="middle">ошибка, offline, связь</text>
+  <rect x="740" y="160" width="160" height="58" rx="8" fill="#FCEBEB" stroke="#E24B4A"/>
+  <text x="820" y="184" font-size="13" font-weight="bold" fill="#501313" text-anchor="middle">Уведомления</text>
+  <text x="820" y="203" font-size="11" fill="#A32D2D" text-anchor="middle">notifier.py</text>
+
+  <!-- Почта -->
+  <rect x="930" y="160" width="150" height="58" rx="8" fill="#FCEBEB" stroke="#E24B4A"/>
+  <text x="1005" y="184" font-size="13" font-weight="bold" fill="#501313" text-anchor="middle">Почта</text>
+  <text x="1005" y="203" font-size="11" fill="#A32D2D" text-anchor="middle">SMTP, Mail.ru</text>
+
+  <!-- MySQL (цилиндр) -->
+  <path d="M20 300 L20 352 A340 10 0 0 0 700 352 L700 300" fill="#FAEEDA" stroke="#BA7517"/>
+  <ellipse cx="360" cy="300" rx="340" ry="10" fill="#FCF5E8" stroke="#BA7517"/>
+  <text x="360" y="332" font-size="13" font-weight="bold" fill="#633806" text-anchor="middle">MySQL 8 · база cnc_monitoring · 9 таблиц</text>
+  <text x="360" y="351" font-size="11" fill="#854F0B" text-anchor="middle">machine, topic_map, mqtt_message, raw_json, cnc_state, cnc_axis, cnc_error, event, opcua_value</text>
+
+  <!-- Сервер OPC UA (пунктир) -->
+  <rect x="790" y="298" width="150" height="58" rx="8" fill="#FFFFFF" stroke="#888780" stroke-dasharray="5 4"/>
+  <text x="865" y="322" font-size="13" font-weight="bold" fill="#444441" text-anchor="middle">Сервер OPC UA</text>
+  <text x="865" y="341" font-size="11" fill="#5F5E5A" text-anchor="middle">системы ЧПУ</text>
+
+  <!-- Дашборд -->
+  <rect x="190" y="410" width="560" height="96" rx="12" fill="none" stroke="#378ADD" stroke-dasharray="6 4"/>
+  <text x="575" y="448" font-size="13" font-weight="bold" fill="#0C447C">Дашборд</text>
+  <text x="575" y="467" font-size="11" fill="#185FA5">Streamlit + Plotly,</text>
+  <text x="575" y="482" font-size="11" fill="#185FA5">папка dashboard/</text>
+  <rect x="200" y="432" width="170" height="58" rx="8" fill="#E6F1FB" stroke="#378ADD"/>
+  <text x="285" y="456" font-size="13" font-weight="bold" fill="#042C53" text-anchor="middle">Мониторинг</text>
+  <text x="285" y="475" font-size="11" fill="#185FA5" text-anchor="middle">обзор, стенды, датчики</text>
+  <rect x="380" y="432" width="170" height="58" rx="8" fill="#E6F1FB" stroke="#378ADD"/>
+  <text x="465" y="456" font-size="13" font-weight="bold" fill="#042C53" text-anchor="middle">Аналитика</text>
+  <text x="465" y="475" font-size="11" fill="#185FA5" text-anchor="middle">pandas, расчёт по времени</text>
+
+  <!-- Оператор -->
+  <rect x="200" y="560" width="880" height="48" rx="8" fill="#F1EFE8" stroke="#888780"/>
+  <text x="640" y="589" font-size="13" font-weight="bold" fill="#2C2C2A" text-anchor="middle">Оператор: браузер (дашборд) и почта</text>
+
+  <!-- Линии: источники -> сборщик -->
+  <line x1="105" y1="92" x2="105" y2="158" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="112" y="114" font-size="11" fill="#444441">MQTT</text>
+  <line x1="285" y1="92" x2="285" y2="158" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="292" y="114" font-size="11" fill="#444441">HTTP GET</text>
+
+  <!-- Линии внутри сборщика -->
+  <line x1="370" y1="189" x2="378" y2="189" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="550" y1="189" x2="558" y2="189" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="730" y1="189" x2="738" y2="189" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="900" y1="189" x2="928" y2="189" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Линии сборщик -> MySQL -->
+  <line x1="105" y1="218" x2="105" y2="296" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="112" y="268" font-size="11" fill="#444441">mqtt_message</text>
+  <line x1="285" y1="218" x2="285" y2="290" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="292" y="268" font-size="11" fill="#444441">raw_json</text>
+  <line x1="465" y1="218" x2="465" y2="289" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="472" y="262" font-size="11" fill="#444441">cnc_state, cnc_axis,</text>
+  <text x="472" y="276" font-size="11" fill="#444441">cnc_error</text>
+  <line x1="645" y1="218" x2="645" y2="293" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="652" y="268" font-size="11" fill="#444441">event</text>
+
+  <!-- OPC UA -> MySQL (пунктир) -->
+  <line x1="790" y1="327" x2="702" y2="327" stroke="#888780" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="746" y="318" font-size="11" fill="#5F5E5A" text-anchor="middle">opcua_value</text>
+
+  <!-- MySQL -> дашборд -->
+  <line x1="285" y1="362" x2="285" y2="430" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="292" y="394" font-size="11" fill="#444441">SQL-запросы</text>
+  <line x1="465" y1="361" x2="465" y2="430" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="472" y="394" font-size="11" fill="#444441">SQL-запросы</text>
+
+  <!-- дашборд, почта -> оператор -->
+  <line x1="285" y1="490" x2="285" y2="558" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="465" y1="490" x2="465" y2="558" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="472" y="530" font-size="11" fill="#444441">веб-страница</text>
+  <line x1="1005" y1="218" x2="1005" y2="558" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="997" y="460" font-size="11" fill="#444441" text-anchor="end">письмо при ошибке</text>
+</svg>
